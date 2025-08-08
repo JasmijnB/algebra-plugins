@@ -25,7 +25,7 @@ namespace algebra::cmath {
  **/
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type N,
-          std::enable_if_t<N >= 3 && std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<N >= 3 && std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
     const array_t<scalar_t, N> &a, const array_t<scalar_t, N> &b) {
 
@@ -45,7 +45,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
  **/
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type N, size_type COLS,
-          std::enable_if_t<N >= 3 && COLS == 1 && std::is_scalar_v<scalar_t>,
+          std::enable_if_t<N >= 3 && COLS == 1 && std::is_scalar<scalar_t>::value,
                            bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
     const array_t<scalar_t, N> &a,
@@ -67,7 +67,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
  **/
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type N, size_type COLS,
-          std::enable_if_t<N >= 3 && COLS == 1 && std::is_scalar_v<scalar_t>,
+          std::enable_if_t<N >= 3 && COLS == 1 && std::is_scalar<scalar_t>::value,
                            bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
     const array_t<array_t<scalar_t, N>, COLS> &a,
@@ -89,7 +89,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
  **/
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type N, size_type COLS,
-          std::enable_if_t<N >= 3 && COLS == 1 && std::is_scalar_v<scalar_t>,
+          std::enable_if_t<N >= 3 && COLS == 1 && std::is_scalar<scalar_t>::value,
                            bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
     const array_t<array_t<scalar_t, N>, COLS> &a,
@@ -109,7 +109,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> cross(
  **/
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type N,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline scalar_t dot(const array_t<scalar_t, N> &a,
                                         const array_t<scalar_t, N> &b) {
   scalar_t ret = 0;
@@ -129,7 +129,7 @@ ALGEBRA_HOST_DEVICE inline scalar_t dot(const array_t<scalar_t, N> &a,
 template <
     typename size_type, template <typename, size_type> class array_t,
     typename scalar_t, size_type N, size_type COLS,
-    std::enable_if_t<COLS == 1 && std::is_scalar_v<scalar_t>, bool> = true>
+    std::enable_if_t<COLS == 1 && std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline scalar_t dot(
     const array_t<scalar_t, N> &a,
     const array_t<array_t<scalar_t, N>, COLS> &b) {
@@ -150,7 +150,7 @@ ALGEBRA_HOST_DEVICE inline scalar_t dot(
 template <
     typename size_type, template <typename, size_type> class array_t,
     typename scalar_t, size_type N, size_type COLS,
-    std::enable_if_t<COLS == 1 && std::is_scalar_v<scalar_t>, bool> = true>
+    std::enable_if_t<COLS == 1 && std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline scalar_t dot(
     const array_t<array_t<scalar_t, N>, COLS> &a,
     const array_t<scalar_t, N> &b) {
@@ -171,7 +171,7 @@ ALGEBRA_HOST_DEVICE inline scalar_t dot(
 template <
     typename size_type, template <typename, size_type> class array_t,
     typename scalar_t, size_type N, size_type COLS,
-    std::enable_if_t<COLS == 1 && std::is_scalar_v<scalar_t>, bool> = true>
+    std::enable_if_t<COLS == 1 && std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline scalar_t dot(
     const array_t<array_t<scalar_t, N>, COLS> &a,
     const array_t<array_t<scalar_t, N>, COLS> &b) {
@@ -188,7 +188,7 @@ ALGEBRA_HOST_DEVICE inline scalar_t dot(
  **/
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type N,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, N> normalize(
     const array_t<scalar_t, N> &v) {
 

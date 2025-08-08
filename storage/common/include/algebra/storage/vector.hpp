@@ -38,13 +38,13 @@ class vector {
   /// in explicitely vectorized code, the underlying data array is filled with
   /// zeroes if too few arguments are given.
   template <typename... Values,
-            std::enable_if_t<std::conjunction_v<
-                                 std::is_convertible<Values, value_type>...> &&
+            std::enable_if_t<std::conjunction<
+                                 std::is_convertible<Values, value_type>...>::value &&
                                  sizeof...(Values) <= N,
                              bool> = true>
   constexpr vector(Values &&... vals) : m_data{std::forward<Values>(vals)...} {
     if constexpr ((sizeof...(Values) < N) &&
-                  (!std::conjunction_v<std::is_same<array_type, Values>...>)) {
+                  (!std::conjunction<std::is_same<array_type, Values>...>::value)) {
       zero_fill(std::make_index_sequence<N - sizeof...(Values)>{});
     }
   }
@@ -142,7 +142,7 @@ class vector {
 template <std::size_t N, typename value_t,
           template <typename, std::size_t> class array_t,
           template <typename, std::size_t> class o_array_t,
-          std::enable_if_t<std::is_scalar_v<value_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<value_t>::value, bool> = true>
 constexpr bool operator==(const vector<N, value_t, array_t> &lhs,
                           const o_array_t<value_t, N> &rhs) noexcept {
 
@@ -159,7 +159,7 @@ constexpr bool operator==(const vector<N, value_t, array_t> &lhs,
 template <std::size_t N, typename value_t,
           template <typename, std::size_t> class array_t,
           template <typename, std::size_t> class o_array_t,
-          std::enable_if_t<!std::is_scalar_v<value_t>, bool> = true>
+          std::enable_if_t<!std::is_scalar<value_t>::value, bool> = true>
 constexpr bool operator==(const vector<N, value_t, array_t> &lhs,
                           const o_array_t<value_t, N> &rhs) noexcept {
 
@@ -187,14 +187,14 @@ constexpr bool operator==(const vector<N, value_t, array_t> &lhs,
 #define DECLARE_vector_OPERATORS(OP)                                           \
   template <std::size_t N, typename value_t, typename scalar_t,                \
             template <typename, std::size_t> class array_t,                    \
-            std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>         \
+            std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>         \
   inline constexpr decltype(auto) operator OP(                                 \
       const vector<N, value_t, array_t> &lhs, scalar_t rhs) noexcept {         \
     return lhs.m_data OP static_cast<value_t>(rhs);                            \
   }                                                                            \
   template <std::size_t N, typename value_t, typename scalar_t,                \
             template <typename, std::size_t> class array_t,                    \
-            std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>         \
+            std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>         \
   inline decltype(auto) operator OP(                                           \
       scalar_t lhs, const vector<N, value_t, array_t> &rhs) noexcept {         \
     return static_cast<value_t>(lhs) OP rhs.m_data;                            \

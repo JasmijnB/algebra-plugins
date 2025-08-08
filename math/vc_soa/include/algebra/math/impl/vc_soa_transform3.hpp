@@ -212,7 +212,7 @@ struct transform3 {
   /// @return a global point
   template <
       typename point3_t,
-      std::enable_if_t<std::is_convertible_v<point3_t, point3>, bool> = true>
+      std::enable_if_t<std::is_convertible<point3_t, point3>::value, bool> = true>
   ALGEBRA_HOST_DEVICE inline point3 point_to_global(const point3_t &v) const {
 
     return rotate(_data, v) + _data.t;
@@ -228,7 +228,7 @@ struct transform3 {
   /// @return a local point
   template <
       typename point3_t,
-      std::enable_if_t<std::is_convertible_v<point3_t, point3>, bool> = true>
+      std::enable_if_t<std::is_convertible<point3_t, point3>::value, bool> = true>
   ALGEBRA_HOST_DEVICE inline point3 point_to_local(const point3_t &v) const {
 
     return rotate(_data_inv, v) + _data_inv.t;
@@ -244,7 +244,7 @@ struct transform3 {
   /// @return a vector in global coordinates
   template <
       typename vector3_t,
-      std::enable_if_t<std::is_convertible_v<vector3_t, vector3>, bool> = true>
+      std::enable_if_t<std::is_convertible<vector3_t, vector3>::value, bool> = true>
   ALGEBRA_HOST_DEVICE inline vector3 vector_to_global(
       const vector3_t &v) const {
 
@@ -261,7 +261,7 @@ struct transform3 {
   /// @return a vector in local coordinates
   template <
       typename vector3_t,
-      std::enable_if_t<std::is_convertible_v<vector3_t, vector3>, bool> = true>
+      std::enable_if_t<std::is_convertible<vector3_t, vector3>::value, bool> = true>
   ALGEBRA_HOST_DEVICE inline vector3 vector_to_local(const vector3_t &v) const {
 
     return rotate(_data_inv, v);

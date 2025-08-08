@@ -20,7 +20,7 @@ namespace algebra::cmath {
 /// @{
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
     const array_t<scalar_t, 2> &a, float s) {
 
@@ -28,7 +28,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
     const array_t<scalar_t, 2> &a, double s) {
 
@@ -36,7 +36,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
     float s, const array_t<scalar_t, 2> &a) {
 
@@ -44,7 +44,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
     double s, const array_t<scalar_t, 2> &a) {
 
@@ -52,7 +52,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator-(
     const array_t<scalar_t, 2> &a, const array_t<scalar_t, 2> &b) {
 
@@ -60,7 +60,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator-(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator+(
     const array_t<scalar_t, 2> &a, const array_t<scalar_t, 2> &b) {
 
@@ -73,7 +73,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 2> operator+(
 /// @{
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
     const array_t<scalar_t, 3> &a, float s) {
 
@@ -82,7 +82,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
     const array_t<scalar_t, 3> &a, double s) {
 
@@ -91,7 +91,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
     float s, const array_t<scalar_t, 3> &a) {
 
@@ -100,7 +100,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
     double s, const array_t<scalar_t, 3> &a) {
 
@@ -109,7 +109,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator*(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator-(
     const array_t<scalar_t, 3> &a, const array_t<scalar_t, 3> &b) {
 
@@ -117,7 +117,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator-(
 }
 
 template <template <typename, std::size_t> class array_t, typename scalar_t,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator+(
     const array_t<scalar_t, 3> &a, const array_t<scalar_t, 3> &b) {
 
@@ -131,7 +131,7 @@ ALGEBRA_HOST_DEVICE inline array_t<scalar_t, 3> operator+(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type ROWS, size_type COLS,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
     const array_t<array_t<scalar_t, ROWS>, COLS> &a, float s) {
 
@@ -148,7 +148,7 @@ ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type ROWS, size_type COLS,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
     const array_t<array_t<scalar_t, ROWS>, COLS> &a, double s) {
 
@@ -165,7 +165,7 @@ ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type ROWS, size_type COLS,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
     float s, const array_t<array_t<scalar_t, ROWS>, COLS> &a) {
 
@@ -182,7 +182,7 @@ ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type ROWS, size_type COLS,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
     double s, const array_t<array_t<scalar_t, ROWS>, COLS> &a) {
 
@@ -199,7 +199,7 @@ ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator*(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type M, size_type N, size_type O,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, M>, O> operator*(
     const array_t<array_t<scalar_t, M>, N> &A,
     const array_t<array_t<scalar_t, N>, O> &B) {
@@ -225,7 +225,7 @@ ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, M>, O> operator*(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type ROWS, size_type COLS,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator+(
     const array_t<array_t<scalar_t, ROWS>, COLS> &A,
     const array_t<array_t<scalar_t, ROWS>, COLS> &B) {
@@ -243,7 +243,7 @@ ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator+(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type ROWS, size_type COLS,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator-(
     const array_t<array_t<scalar_t, ROWS>, COLS> &A,
     const array_t<array_t<scalar_t, ROWS>, COLS> &B) {
@@ -266,7 +266,7 @@ ALGEBRA_HOST_DEVICE inline array_t<array_t<scalar_t, ROWS>, COLS> operator-(
 
 template <typename size_type, template <typename, size_type> class array_t,
           typename scalar_t, size_type ROWS, size_type COLS,
-          std::enable_if_t<std::is_scalar_v<scalar_t>, bool> = true>
+          std::enable_if_t<std::is_scalar<scalar_t>::value, bool> = true>
 ALGEBRA_HOST_DEVICE inline array_t<scalar_t, ROWS> operator*(
     const array_t<array_t<scalar_t, ROWS>, COLS> &a,
     const array_t<scalar_t, COLS> &b) {
